@@ -1,35 +1,103 @@
-# TimeBudget
+<h1 align="center">📅 TimeBudget</h1>
 
-**가용시간 기반 일정 자동 배치**
+<p align="center"><strong>가용시간과 마감일을 반영하는 일정 자동 배치</strong></p>
 
-5인 팀 · C# .NET 8, Windows Forms, MySQL 8
+<p align="center"><img alt="C#" src="https://img.shields.io/badge/C%23-512BD4?style=flat&amp;logo=dotnet&amp;logoColor=white"> <img alt=".NET 8" src="https://img.shields.io/badge/.NET%208-512BD4?style=flat&amp;logo=dotnet&amp;logoColor=white"> <img alt="WinForms" src="https://img.shields.io/badge/WinForms-186499?style=flat&amp;logo=dotnet&amp;logoColor=white"> <img alt="MySQL" src="https://img.shields.io/badge/MySQL-336884?style=flat&amp;logo=mysql&amp;logoColor=white"></p>
 
-[프로젝트 목록](https://github.com/woozz-517) · [내 담당](#내-담당) · [설계와 검증](#설계와-검증)
+<p align="center">2026.08.10 – 08.21 · 5인 팀 · v1.1 · 자동 배치 계산과 저장</p>
 
-## 시연
+<p align="center"><a href="https://github.com/woozz-517">프로젝트 목록</a> · <a href="#demo">시연</a> · <a href="#role">담당 업무</a> · <a href="#design">설계</a> · <a href="#checks">검증</a> · <a href="#run">실행</a></p>
 
-![평일·주말 가용시간과 배치 결과를 확인하는 TimeBudget 자동 배치 화면](docs/images/auto-allocation.png)
+마감이 같은 작업도 날짜마다 쓸 수 있는 시간은 다릅니다. TimeBudget은 고정 일정과 제외 날짜를 빼고 남은 시간에 작업을 나눠 넣습니다. 사용자는 **배치된 시간과 마감까지 끝내지 못할 분량**을 미리 확인하고 저장할 수 있습니다.
 
-예상 작업시간과 마감일을 입력하면, 고정 일정과 제외 날짜를 반영해 작업을 날짜별로 배치합니다. 미리보기에서 배치 결과와 남은 작업시간을 확인합니다.
+<a name="demo"></a>
 
-[월간 달력 화면](docs/images/home-calendar.png) · [자동 배치 흐름도](docs/images/auto-allocation-flow.png)
+## 🎬 시연
 
-## 내 담당
+<table>
+<tr>
+<td width="50%" align="center"><a href="docs/images/auto-allocation.png"><img src="docs/images/auto-allocation.png" alt="가용시간 설정과 자동 배치 미리보기" width="100%"></a></td>
+<td width="50%" align="center"><a href="docs/images/home-calendar.png"><img src="docs/images/home-calendar.png" alt="저장한 작업을 확인하는 월간 달력" width="100%"></a></td>
+</tr>
+<tr><td align="center">가용시간 설정과 자동 배치 미리보기</td><td align="center">저장한 작업을 확인하는 월간 달력</td></tr>
+</table>
 
-- **자동 배치 계산**을 담당했습니다. 완료한 시간을 반영해 남은 작업량을 계산하고, 날짜별 가용시간과 마감일에 따라 분배합니다. [계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)
-- **미리보기, 저장, 달력 갱신**을 연결했습니다. 화면에서 확인한 배정이 저장된 뒤 홈과 달력에 반영됩니다. [배치 서비스](TimeBudget/Service/ScheduleAllocationService.cs)
+예를 들어 남은 작업이 3시간이고 마감 전 빈 시간이 오늘 1시간, 내일 1시간뿐이라면 최대 2시간을 배치할 수 있습니다. 남은 1시간은 미배정으로 표시해 사용자가 작업량이나 마감일을 조정할 수 있게 합니다.
 
-## 설계와 검증
+<a name="role"></a>
 
-### 가용시간을 기준으로 분배
+## 👨‍💻 담당 업무
 
-고정 일정, 이미 지난 시간, 제외 날짜를 빼고 남은 시간을 30분 단위로 계산합니다. 날짜별 가용시간에 비례해 작업을 분배하고, 마감까지 여유가 적은 일정과 우선순위가 높은 작업을 고려합니다. 빈 구간 조합 탐색은 최대 8,192개 상태로 제한합니다.
+- [자동 배치 계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)를 화면과 DB에서 분리했습니다. 완료한 분량과 보존할 배정을 반영해 남은 작업을 날짜별로 계산합니다.
+- [배치 서비스](TimeBudget/Service/ScheduleAllocationService.cs)에서 미리보기와 저장을 연결하고, 저장한 결과를 홈과 달력에 반영했습니다.
+- [배정 저장소](TimeBudget/Repositories/DailyAllocationRepository.cs)에서 기존 예정 배정 삭제와 새 배정 추가를 한 트랜잭션으로 묶었습니다.
 
-### 미리보기와 저장 사이의 변경 검증
+<a name="design"></a>
 
-저장 직전에 일정·가용시간이 바뀌었는지와 시작 시각이 지났는지 확인합니다. 변경이 있으면 다시 계산하도록 안내합니다. 기존 예정 배정 삭제와 새 배정 저장은 하나의 MySQL 트랜잭션에서 처리합니다. [저장 구현](TimeBudget/Repositories/DailyAllocationRepository.cs)
+## ⚙️ 설계와 문제 해결
 
-## 실행 방법
+### 빈 시간에 작업을 넣는 순서
+
+1. **가용시간 계산** — 평일·주말 설정에서 이미 지난 시간, 고정 일정, 제외 날짜를 빼고 날짜별 빈 구간을 만듭니다.
+2. **작업량 분배** — 마감까지 쓸 수 있는 시간이 적은 작업과 우선순위를 고려해 일일 목표량을 정합니다.
+3. **연속 구간 우선 배치** — 같은 작업은 가능한 한 이어서 배치합니다. 한 구간에 들어가지 않으면 30분 단위와 마지막 잔여분으로 나눠 다시 시도합니다.
+4. **결과 확인** — 배정 시간, 미배정 시간과 마감 위험을 미리보기에 표시합니다.
+
+<details>
+<summary>자동 배치 흐름도와 프로그램 전체 흐름 보기</summary>
+
+![자동 배치 계산 흐름](docs/images/auto-allocation-flow.png)
+
+[프로그램 전체 흐름도](docs/images/program-flow.png)
+
+</details>
+
+### 빈 구간이 많아지면 계산이 길어지는 문제
+
+먼저 큰 작업부터 배치 후 남는 시간이 가장 작은 구간에 넣습니다. 이 방식으로 배치하지 못하면 앞선 선택을 바꿔 가며 조합을 다시 찾습니다. 화면이 오래 멈추는 일을 줄이기 위해 **한 번의 추가 탐색을 최대 8,192개 상태로 제한**했습니다. [탐색 구현](TimeBudget/Service/ScheduleAllocationCalculator.cs#L596-L635)
+
+한도 안에서 답을 찾지 못하면 가능한 조합이 남아 있을 수 있습니다. 이때는 배치 불가로 단정하지 않고 작업을 나누거나 기간을 줄여 다시 계산하도록 안내합니다.
+
+### 미리보기와 저장 사이에 일정이 바뀌면
+
+저장 시점에 현재 자료로 배치를 다시 계산합니다. 미리보기와 달라졌거나 첫 배정 시작 시각이 이미 지났다면 저장을 중단합니다. 사용자가 확인한 내용과 실제 달력에 들어가는 내용이 달라지지 않도록 한 처리입니다. [저장 직전 검사](TimeBudget/Service/ScheduleAllocationService.cs#L278-L328)
+
+<a name="checks"></a>
+
+## 🧪 검증과 한계
+
+### 계산기에 같은 작업을 넣고 조건을 바꾼 결과
+
+[자동 배치 계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)에 월요일부터 화요일까지 마쳐야 하는 180분짜리 작업을 입력했습니다. 두 날 모두 19시부터 20시까지 쓸 수 있도록 설정하고 각 행의 조건을 독립적으로 적용했습니다.
+
+| 입력 조건 | 새로 배정한 시간 | 미배정 시간 |
+| --- | ---: | ---: |
+| 기본 조건 | 120분 | 60분 |
+| 월요일을 배치 대상에서 제외 | 60분 | 120분 |
+| 월요일 19시부터 고정 일정 30분 추가 | 90분 | 90분 |
+| 작업 중 60분을 이미 완료 | 120분 | 0분 |
+
+위 결과는 화면이나 DB를 연결하지 않고 계산 로직만 실행해 확인했습니다. 계산 범위는 최대 366일입니다. 빈 시간이 잘게 나뉘었을 때 탐색 한도에 도달하는 빈도와 계산 시간을 함께 측정하면 한도를 조정할 근거가 됩니다.
+
+### 화면과 저장 동작 확인 절차
+
+| 확인 조건 | 기대 결과 |
+| --- | --- |
+| 미리보기 후 고정 일정을 추가해 배치 결과가 달라짐 | 저장을 멈추고 새 미리보기를 요청함 |
+| 첫 배정 시작 시각을 넘긴 뒤 저장 | 지난 시각의 배정을 그대로 저장하지 않음 |
+| 변경 없이 저장 | 홈과 달력에서 같은 배정을 조회할 수 있음 |
+
+### 🗂️ 코드 구성
+
+| 경로 | 기술과 용도 |
+| --- | --- |
+| [Forms](TimeBudget/Forms/) · [Ui](TimeBudget/Ui/) | C# WinForms 입력 화면, 미리보기와 달력 |
+| [Service](TimeBudget/Service/) | 가용시간 계산, 일정 배치와 저장 전 검증 |
+| [Repositories](TimeBudget/Repositories/) · [SQL](SQL/) | MySQL 8 조회·저장과 스키마 구성 |
+
+<a name="run"></a>
+
+## 🚀 실행 방법
 
 ### 1. 데이터베이스 준비
 
