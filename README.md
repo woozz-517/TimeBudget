@@ -6,7 +6,7 @@
 
 <p align="center">2026.08.10 – 08.21 · 5인 팀 · v1.1 · 자동 배치 계산과 저장</p>
 
-<p align="center"><a href="https://github.com/woozz-517">프로젝트 목록</a> · <a href="#demo">시연</a> · <a href="#role">담당 업무</a> · <a href="#design">설계</a> · <a href="#checks">검증</a> · <a href="#run">실행</a></p>
+<p align="center"><a href="https://github.com/woozz-517">프로젝트 목록</a> · <a href="#demo">시연</a> · <a href="#role">담당 업무</a> · <a href="#history">개발 이력</a> · <a href="#design">설계</a> · <a href="#checks">검증</a> · <a href="#run">실행</a></p>
 
 마감이 같은 작업도 날짜마다 쓸 수 있는 시간은 다릅니다. TimeBudget은 고정 일정과 제외 날짜를 빼고 남은 시간에 작업을 나눠 넣습니다. 사용자는 **배치된 시간과 마감까지 끝내지 못할 분량**을 미리 확인하고 저장할 수 있습니다.
 
@@ -31,6 +31,18 @@
 - [자동 배치 계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)를 화면과 DB에서 분리했습니다. 완료한 분량과 보존할 배정을 반영해 남은 작업을 날짜별로 계산합니다.
 - [배치 서비스](TimeBudget/Service/ScheduleAllocationService.cs)에서 미리보기와 저장을 연결하고, 저장한 결과를 홈과 달력에 반영했습니다.
 - [배정 저장소](TimeBudget/Repositories/DailyAllocationRepository.cs)에서 기존 예정 배정 삭제와 새 배정 추가를 한 트랜잭션으로 묶었습니다.
+
+<a name="history"></a>
+
+### 🔗 팀 저장소 개발 이력
+
+팀 개발 계정 [woozz517](https://github.com/woozz517) · [병합된 PR 전체 보기](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pulls?q=is%3Apr+is%3Amerged+author%3Awoozz517)
+
+| 변경 내용 | 작성한 커밋 | 병합된 PR |
+| --- | --- | --- |
+| 일일 권장량에 따른 자동 배치 계산과 연체 일정 안내 | [`a13bb7a`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/a13bb7a7f73befd466b812b196f0acbbf4b26b8e) | [PR #20](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/20) |
+| 미리보기 화면 연결과 저장 후 결과 갱신 | [`2bbc80a`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/2bbc80a9ccbdd185c96fd6398f7c026385d6ea75) | [PR #26](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/26) |
+| 고정 일정 목록 전달과 저장 전 변경 확인 | [`18eacf7`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/18eacf7b604909e6c48153f8544d1b3391012440) · [`a5f51bf`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/a5f51bfd145f8f61f186661b0a997345bbc18815) | [PR #26](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/26) |
 
 <a name="design"></a>
 
