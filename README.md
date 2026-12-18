@@ -34,15 +34,16 @@
 
 <a name="history"></a>
 
-### 🔗 팀 저장소 개발 이력
+### 🔗 주요 기능과 PR
 
-팀 개발 계정 [woozz517](https://github.com/woozz517) · [병합된 PR 전체 보기](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pulls?q=is%3Apr+is%3Amerged+author%3Awoozz517)
-
-| 변경 내용 | 작성한 커밋 | 병합된 PR |
+| 기능 | 변경 내용 | 팀 저장소 |
 | --- | --- | --- |
-| 일일 권장량에 따른 자동 배치 계산과 연체 일정 안내 | [`a13bb7a`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/a13bb7a7f73befd466b812b196f0acbbf4b26b8e) | [PR #20](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/20) |
-| 미리보기 화면 연결과 저장 후 결과 갱신 | [`2bbc80a`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/2bbc80a9ccbdd185c96fd6398f7c026385d6ea75) | [PR #26](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/26) |
-| 고정 일정 목록 전달과 저장 전 변경 확인 | [`18eacf7`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/18eacf7b604909e6c48153f8544d1b3391012440) · [`a5f51bf`](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/a5f51bfd145f8f61f186661b0a997345bbc18815) | [PR #26](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/26) |
+| 자동 배치 | 마감일과 가용시간을 반영해 날짜별 작업량을 계산하고 연체 일정을 안내 | [PR #20](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/20) |
+| 미리보기와 저장 | 고정 일정이 바뀌면 저장을 중단하고, 저장에 성공하면 홈과 달력을 갱신 | [PR #26](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pull/26) |
+
+[woozz517](https://github.com/woozz517) 작성 커밋 · [배치 계산](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/a13bb7a7f73befd466b812b196f0acbbf4b26b8e) · [저장 전 변경 확인](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/commit/a5f51bfd145f8f61f186661b0a997345bbc18815)
+
+[병합된 PR 전체 보기](https://github.com/Esp3ra/2026-Moble-1st-Team-Project/pulls?q=is%3Apr+is%3Amerged+author%3Awoozz517)
 
 <a name="design"></a>
 
