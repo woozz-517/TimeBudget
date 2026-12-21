@@ -14,6 +14,10 @@
 
 ## 🎬 시연
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=cgF_cvMFdVg"><strong>▶ YouTube에서 전체 시연 보기 · 04:34</strong></a>
+</p>
+
 <table>
 <tr>
 <td width="50%" align="center"><a href="docs/images/auto-allocation.png"><img src="docs/images/auto-allocation.png" alt="자동 배치 결과" width="100%"></a></td>
