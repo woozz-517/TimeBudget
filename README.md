@@ -69,14 +69,7 @@
 
 이럴 때는 [앞선 선택을 되돌려 다른 조합을 찾습니다](TimeBudget/Service/ScheduleAllocationCalculator.cs#L596-L635). 그래도 한 작업을 이어서 배치하기 어려울 때 [설정한 시간 단위로 작업을 나눕니다](TimeBudget/Service/ScheduleAllocationCalculator.cs#L536-L563).
 
-<details>
-<summary>자동 배치 흐름도와 프로그램 전체 흐름 보기</summary>
-
-![자동 배치 계산 흐름](docs/images/auto-allocation-flow.png)
-
-[프로그램 전체 흐름도](docs/images/program-flow.png)
-
-</details>
+![하루 목표량을 늘리며 연속 배치와 분할 배치를 시도하는 과정 및 90분 작업을 옮긴 전후 시간표](docs/images/allocation-search.png)
 
 <a name="checks"></a>
 
