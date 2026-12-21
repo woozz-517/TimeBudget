@@ -110,29 +110,37 @@
 
 ## 🚀 실행 방법
 
+**실행 환경** · Windows, .NET 8 SDK, MySQL 8.0
+
+Visual Studio 2022를 사용한다면 **.NET 데스크톱 개발** 워크로드를 설치합니다.
+
 ### 1. 데이터베이스 준비
 
-MySQL 8.0에서 아래 스크립트를 순서대로 실행합니다.
+처음 설치할 때는 MySQL에서 아래 두 스크립트만 순서대로 실행합니다.
 
 ```text
 SQL/01_create_database.sql   # timebudget_db 생성
 SQL/02_create_tables.sql     # 테이블과 기본 데이터 생성
 ```
 
+스크립트는 앱의 기본 사용자를 만들지만 MySQL 접속 계정은 만들지 않습니다. `timebudget_db`에 조회·추가·수정·삭제 권한이 있는 MySQL 계정을 준비합니다.
+
 `03`~`05`는 이전 버전 DB를 쓰던 경우에만 실행하는 마이그레이션 스크립트입니다.
 
 ### 2. 연결 문자열 설정
 
-`TimeBudget/dbsettings.example.json`을 참고해 아래 중 한 가지 방법으로 연결 정보를 지정합니다.
+1. 파일 탐색기에서 `%LOCALAPPDATA%`를 열고 `TimeBudget` 폴더가 없으면 만듭니다.
+2. [예제 설정 파일](TimeBudget/dbsettings.example.json)을 `%LOCALAPPDATA%\TimeBudget\dbsettings.json`으로 복사합니다.
+3. 복사한 파일의 `User ID`와 `Password`에 MySQL 계정명과 비밀번호를 입력합니다. 서버 주소나 포트가 다르면 `Server`와 `Port`도 수정합니다.
 
-1. 환경 변수 `TIMEBUDGET_DB_CONNECTION_STRING`
-2. 환경 변수 `TIMEBUDGET_DBSETTINGS_PATH`가 가리키는 JSON 파일
-3. `%LocalAppData%\TimeBudget\dbsettings.json`
+환경 변수를 설정했다면 사용자 설정 파일보다 우선합니다. `TIMEBUDGET_DB_CONNECTION_STRING`에 지정한 연결 문자열을 먼저 확인하고, 값이 없으면 `TIMEBUDGET_DBSETTINGS_PATH`에 지정한 JSON 파일을 읽습니다.
 
 ### 3. 실행
 
-Visual Studio 2022에서 `TimeBudget.sln`을 열어 실행하거나 아래 명령을 사용합니다.
+Visual Studio 2022에서 `TimeBudget.sln`을 열어 실행하거나 저장소 루트에서 아래 명령을 실행합니다.
 
 ```powershell
 dotnet run --project .\TimeBudget\TimeBudget.csproj
 ```
+
+> 연결 설정이 없거나 예제 비밀번호 `CHANGE_ME`를 그대로 두면 ‘데이터베이스 설정 확인’ 안내가 표시됩니다. 화면은 열리지만 일정 조회, 자동 배치, 저장은 사용할 수 없습니다.
