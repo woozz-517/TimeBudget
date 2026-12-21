@@ -16,21 +16,23 @@
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="docs/images/auto-allocation.png"><img src="docs/images/auto-allocation.png" alt="가용시간 설정과 자동 배치 미리보기" width="100%"></a></td>
-<td width="50%" align="center"><a href="docs/images/home-calendar.png"><img src="docs/images/home-calendar.png" alt="저장한 작업을 확인하는 월간 달력" width="100%"></a></td>
+<td width="50%" align="center"><a href="docs/images/auto-allocation.png"><img src="docs/images/auto-allocation.png" alt="자동 배치 결과" width="100%"></a></td>
+<td width="50%" align="center"><a href="docs/images/home-calendar.png"><img src="docs/images/home-calendar.png" alt="월간 달력 및 상세 일정" width="100%"></a></td>
 </tr>
-<tr><td align="center">가용시간 설정과 자동 배치 미리보기</td><td align="center">저장한 작업을 확인하는 월간 달력</td></tr>
+<tr><td align="center">자동 배치 결과</td><td align="center">월간 달력 및 상세 일정</td></tr>
 </table>
 
-왼쪽에서 날짜별 배정 시간과 미배정 시간을 확인하고 저장하면 오른쪽 달력에 배정된 작업이 표시됩니다.
+왼쪽은 8월 24일 기준 자동 배치 결과입니다. 날짜별로 배정된 작업과 마감일까지 배정하지 못한 30분을 확인할 수 있습니다.
+
+오른쪽은 8월 20일 기준 월간 달력입니다. 날짜를 선택하면 해당 날짜에 배정된 작업과 고정 일정을 시간순으로 확인할 수 있습니다.
 
 <a name="role"></a>
 
 ## 👨‍💻 담당 업무
 
-- [자동 배치 계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)를 화면과 DB에서 분리했습니다. 완료한 분량과 보존할 배정을 반영해 남은 작업을 날짜별로 계산합니다.
-- [배치 서비스](TimeBudget/Service/ScheduleAllocationService.cs)에서 미리보기와 저장을 연결하고, 저장한 결과를 홈과 달력에 반영했습니다.
-- [배정 저장소](TimeBudget/Repositories/DailyAllocationRepository.cs)에서 기존 예정 배정 삭제와 새 배정 추가를 한 트랜잭션으로 묶었습니다.
+- [자동 배치 계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)를 화면과 DB에서 분리했습니다. 이미 완료한 작업량을 제외하고, 시작한 일정은 유지하면서 남은 작업을 날짜별로 배치하도록 구현했습니다.
+- [배치 서비스](TimeBudget/Service/ScheduleAllocationService.cs)에서 사용자가 미리보기로 확인한 일정을 저장하면 홈과 달력에 반영되도록 구현했습니다.
+- [배정 저장소](TimeBudget/Repositories/DailyAllocationRepository.cs)에서 기존 일정을 교체하는 과정에 오류가 발생해도 이전 일정이 유지되도록 삭제와 추가를 하나의 트랜잭션으로 처리했습니다.
 
 <a name="history"></a>
 
@@ -49,9 +51,11 @@
 
 ## ⚙️ 설계와 문제 해결
 
-### 미리보기를 열어 둔 사이에 고정 일정이 생기면
+### 미리보기를 확인하는 사이에 일정이 바뀌면
 
-미리보기에서 비어 있던 시간에 약속이 생길 수 있습니다. [저장 직전](TimeBudget/Service/ScheduleAllocationService.cs#L278-L328)에 최신 일정으로 다시 계산해 미리보기와 비교합니다. 고정 일정이나 배정 결과가 바뀌었거나 첫 배정 시각이 지났다면 저장을 중단하고 새 미리보기를 요청합니다.
+미리보기에서 비어 있던 시간에 새로운 약속이 생길 수 있습니다. [저장 직전](TimeBudget/Service/ScheduleAllocationService.cs#L278-L328)에 최신 일정으로 다시 계산해 사용자가 확인한 결과와 비교합니다. 고정 일정의 날짜나 시간이 바뀌었거나 배치 결과가 달라졌다면 저장을 중단하고 미리보기를 다시 계산하도록 안내합니다.
+
+미리보기를 확인하는 동안 첫 작업의 시작 시각이 지났다면 [현재 시각을 기준으로 미리보기를 자동 갱신](TimeBudget/Forms/AutoAllocationControl.cs#L359-L394)합니다. 사용자는 변경된 시간대를 확인한 뒤 다시 저장할 수 있습니다.
 
 ### 빈 시간은 충분한데 마지막 작업이 들어가지 않는 경우
 
