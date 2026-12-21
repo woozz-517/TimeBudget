@@ -1,4 +1,4 @@
-<h1 align="center">📅 TimeBudget</h1>
+<h1 align="center">📅 TimeBudget — C# 기반 일정 자동 배치 알고리즘</h1>
 
 <p align="center"><strong>가용시간과 마감일을 반영하는 일정 자동 배치</strong></p>
 
