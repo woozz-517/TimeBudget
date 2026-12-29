@@ -32,7 +32,7 @@
 
 ## 👨‍💻 담당 업무
 
-- [자동 배치 계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)를 화면과 DB에서 분리했습니다. 이미 완료한 작업량을 제외하고, 시작한 일정은 유지하면서 남은 작업을 날짜별로 배치하도록 구현했습니다.
+- [자동 배치 계산기](TimeBudget/Service/ScheduleAllocationCalculator.cs)를 화면과 DB에서 분리했습니다. 이미 완료한 작업량을 제외하고, 일반 재배치 시 진행 중인 구간을 유지하면서 남은 작업을 날짜별로 배치하도록 구현했습니다.
 - [배치 서비스](TimeBudget/Service/ScheduleAllocationService.cs)에서 사용자가 미리보기로 확인한 일정을 저장하면 홈과 달력에 반영되도록 구현했습니다.
 - [배정 저장소](TimeBudget/Repositories/DailyAllocationRepository.cs)에서 기존 일정을 교체하는 과정에 오류가 발생해도 이전 일정이 유지되도록 삭제와 추가를 하나의 트랜잭션으로 처리했습니다.
 
